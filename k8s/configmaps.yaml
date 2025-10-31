@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: lab-ej2
+data:
+  admin-email: "admin@utec.edu.uy"
+  app-name: "UTEC Users API"
+  environment: "production"
+  log-level: "INFO"
+  notification-timeout: "30"

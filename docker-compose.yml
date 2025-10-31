@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  notification-service:
+    image: notification-service:v1
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+
+  users-api:
+    build: ../Lab-Ej1-backend # ← Construir desde fuente
+    ports:
+      - "8000:8000"
+    environment:
+      - NOTIFICATION_SERVICE_URL=http://notification-service:5000/notify
+      - DEBUG=True
+    command: >
+      sh -c "python manage.py migrate && 
+             python manage.py runserver 0.0.0.0:8000"
+    depends_on:
+      - notification-service
+
+  frontend:
+    build: ../Lab-Ej1-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - users-api
