@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: lab-ej2
-  labels:
-    name: lab-ej2
-    project: "microservices-lab"
-    environment: "development"
