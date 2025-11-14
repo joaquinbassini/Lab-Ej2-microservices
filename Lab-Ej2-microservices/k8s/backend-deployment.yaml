@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: users-api
-        image: 637423179346.dkr.ecr.us-east-1.amazonaws.com/users-api:v3
+        image: 381062986836.dkr.ecr.us-east-1.amazonaws.com/users-api:v3
         ports:
         - containerPort: 8000
           name: http
@@ -98,12 +98,5 @@ spec:
           periodSeconds: 5
           failureThreshold: 3
         
-        command: ["/bin/sh"]
-        args: 
-        - -c
-        - |
-          echo "Starting users-api service..."
-          echo "Database: $DB_NAME"
-          echo "Host: $DB_HOST"
-          python manage.py migrate
-          python manage.py runserver 0.0.0.0:8000
+        command: ["python"]
+        args: ["manage.py", "runserver", "0.0.0.0:8000"]

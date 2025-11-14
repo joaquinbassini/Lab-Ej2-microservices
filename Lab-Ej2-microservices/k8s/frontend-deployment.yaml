@@ -19,13 +19,27 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: 637423179346.dkr.ecr.us-east-1.amazonaws.com/frontend:v1  # ← URL ECR
+        image: 381062986836.dkr.ecr.us-east-1.amazonaws.com/frontend:v1
         ports:
         - containerPort: 80
           name: http
         env:
-        - name: API_URL
-          value: "http://users-api:8000/api/users/"
+          - name: API_URL
+            value: "https://bassini-ej2.abrdns.com/api/users/"  # ← Nueva URL
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          failureThreshold: 5
         resources:
           requests:
             memory: "64Mi"
@@ -33,6 +47,7 @@ spec:
           limits:
             memory: "128Mi"
             cpu: "100m"
+
 ---
 apiVersion: v1
 kind: Service
@@ -49,4 +64,4 @@ spec:
     targetPort: 80
     protocol: TCP
     name: http
-  type: LoadBalancer  # ← Expuesto al exterior
+  type: LoadBalancer  # ← Servicio externo directo
